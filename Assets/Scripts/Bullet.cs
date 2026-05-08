@@ -11,6 +11,7 @@ public class Bullet : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        // Enemy thường
         if (other.CompareTag("Enemy"))
         {
             Enemy enemy = other.GetComponentInParent<Enemy>();
@@ -18,6 +19,32 @@ public class Bullet : MonoBehaviour
             if (enemy != null)
             {
                 enemy.Die();
+            }
+
+            Destroy(gameObject);
+        }
+
+        // Boss
+        if (other.CompareTag("Boss"))
+        {
+            Boss boss = other.GetComponentInParent<Boss>();
+
+            if (boss != null)
+            {
+                boss.TakeDamage(1);
+            }
+
+            Destroy(gameObject);
+        }
+
+        // Thiên thạch
+        if (other.CompareTag("Asteroid"))
+        {
+            Asteroid asteroid = other.GetComponentInParent<Asteroid>();
+
+            if (asteroid != null)
+            {
+                asteroid.DestroyAsteroid();
             }
 
             Destroy(gameObject);

@@ -14,6 +14,9 @@ public class Enemy : MonoBehaviour
     public Transform firePoint;
     public float fireRate = 2f;
 
+    // Explosion
+    public GameObject explosionPrefab;
+
     private Vector3 moveDirection;
     private float nextChangeTime;
     private float nextFireTime;
@@ -91,6 +94,11 @@ public class Enemy : MonoBehaviour
         if (GameManager.instance != null)
         {
             GameManager.instance.AddEnemyKill();
+        }
+
+        if (explosionPrefab != null)
+        {
+            Instantiate(explosionPrefab, transform.position, Quaternion.identity);
         }
 
         Destroy(gameObject);

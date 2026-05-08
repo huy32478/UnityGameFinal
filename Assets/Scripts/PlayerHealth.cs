@@ -27,7 +27,10 @@ public class PlayerHealth : MonoBehaviour
     }
 
     void Die()
+{
+    if (GameManager.instance != null)
     {
-        SceneManager.LoadScene("MenuScene");
+        GameManager.instance.ShowGameOver();
     }
+}
 }

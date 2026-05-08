@@ -13,6 +13,11 @@ public class PlayerController : MonoBehaviour
 
     public int weaponLevel = 1;
 
+    public float minX = -4.2f;
+    public float maxX = 4.2f;
+    public float minY = -3.7f;
+    public float maxY = 4.2f;
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
 
@@ -37,7 +42,12 @@ public class PlayerController : MonoBehaviour
 
     void FixedUpdate()
     {
-        rb.MovePosition(rb.position + moveInput * moveSpeed * Time.fixedDeltaTime);
+        Vector2 newPosition = rb.position + moveInput * moveSpeed * Time.fixedDeltaTime;
+
+        newPosition.x = Mathf.Clamp(newPosition.x, minX, maxX);
+        newPosition.y = Mathf.Clamp(newPosition.y, minY, maxY);
+
+        rb.MovePosition(newPosition);
     }
 
     void Shoot()
